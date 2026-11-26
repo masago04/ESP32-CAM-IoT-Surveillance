@@ -9,7 +9,7 @@
 
 > Un pequeño dispositivo capaz de observar una escena, identificar cambios relevantes y comunicar lo ocurrido sin necesidad de transmitir vídeo de forma continua.
 
-![Arquitectura general del sistema](docs/img/arquitectura_general.png)
+![Arquitectura general del sistema](docs/img/ESP32-CAM_3.png)
 
 ## Funcionalidades
 
@@ -25,7 +25,7 @@
 
 ## ¿Cómo funciona?
 
-![Arquitectura general del sistema](docs/img/arquitectura_general.png)
+![Montaje del sistema](docs/img/arquitectura.png)
 
 **Nota técnica:** la detección identifica *cambios entre imágenes*, que pueden deberse a movimiento o a variaciones de iluminación. Las llamadas HTTPS son bloqueantes y pueden retrasar el intervalo de muestreo configurado.
 
@@ -50,7 +50,6 @@
 | `/estado` | Consulta estado, intervalo y umbral. |
 | `/ayuda` | Muestra los comandos disponibles. |
 
-> `/dormir` realiza una **pausa lógica**, no activa `deep sleep`: la placa continúa encendida para poder recibir `/despertar`.
 
 ## Evolución del proyecto
 
@@ -92,7 +91,9 @@ Estos *topics* son ilustrativos; hay que configurar los mismos valores en el pro
 
 ## Memoria técnica
 
-La memoria del proyecto describe el montaje, la instalación del firmware, la evolución de las pruebas, la arquitectura final y las decisiones de diseño. Cuando esté publicada, enlazarla aquí, por ejemplo como `docs/memoria.pdf`.
+La memoria del proyecto describe el montaje, la instalación del firmware, la evolución de las pruebas, la arquitectura final y las decisiones de diseño. 
+
+![Memoria del proyecto](docs/memoria.pdf)
 
 ## Licencia y atribuciones
 
