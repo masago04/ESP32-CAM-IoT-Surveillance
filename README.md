@@ -9,7 +9,7 @@
 
 > Un pequeño dispositivo capaz de observar una escena, identificar cambios relevantes y comunicar lo ocurrido sin necesidad de transmitir vídeo de forma continua.
 
-![Arquitectura general del sistema](docs/img/ESP32-CAM_3.png)
+![Montaje del sistema](docs/img/ESP32-CAM_3.jpeg)
 
 ## Funcionalidades
 
@@ -25,7 +25,7 @@
 
 ## ¿Cómo funciona?
 
-![Montaje del sistema](docs/img/arquitectura.png)
+![Arquitectura general del sistema](docs/img/arquitectura.png)
 
 **Nota técnica:** la detección identifica *cambios entre imágenes*, que pueden deberse a movimiento o a variaciones de iluminación. Las llamadas HTTPS son bloqueantes y pueden retrasar el intervalo de muestreo configurado.
 
