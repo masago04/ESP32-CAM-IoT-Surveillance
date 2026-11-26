@@ -11,9 +11,9 @@
 
 ![Arquitectura general del sistema](docs/img/arquitectura_general.png)
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-| 📌 Función | ⚙️ Implementación |
+| Función | Implementación |
 |---|---|
 | **Vigilancia periódica** | Capturas QVGA (320 × 240) en escala de grises, con intervalo configurable (3 s por defecto). |
 | **Detección de cambios** | Comparación píxel a píxel con umbrales y segunda captura de confirmación. |
@@ -23,36 +23,13 @@
 | **Recuperación** | Estabilización de la cámara, renovación de referencia, rearme y reintentos limitados. |
 | **Gestión de recursos** | Límite de capturas guardadas, rotación de logs y liberación de memoria. |
 
-## 🧭 ¿Cómo funciona?
+## ¿Cómo funciona?
 
-```mermaid
-flowchart TD
-    A["ESP32-CAM: captura periódica"] --> B["Comparación con referencia"]
-    B --> C{"¿Cambio significativo?"}
-    C -- "No" --> A
-    C -- "Sí" --> D["Segunda captura de confirmación"]
-    D --> E{"¿Se confirma?"}
-    E -- "No" --> A
-    E -- "Sí" --> F["Guardar imagen PNG"]
-    F --> G["Publicar evento MQTT"]
-    G --> H["Enviar fotografía por Telegram"]
-    H --> I["Publicar resultado MQTT"]
-    I --> J["Renovar referencia y rearmar"]
-    J --> A
-    K["Comandos de Telegram"] -. "Consulta periódica" .-> L["Cambiar intervalo / pausar / reanudar"]
-    L -. "Control" .-> A
-```
+![Arquitectura general del sistema](docs/img/arquitectura_general.png)
 
 **Nota técnica:** la detección identifica *cambios entre imágenes*, que pueden deberse a movimiento o a variaciones de iluminación. Las llamadas HTTPS son bloqueantes y pueden retrasar el intervalo de muestreo configurado.
 
-<details>
-<summary><strong>🔎 Ver el diagrama detallado de vigilancia</strong></summary>
-
-![Flujo de vigilancia](docs/img/flujo_vigilancia.png)
-
-</details>
-
-## 🛠️ Tecnologías
+## Tecnologías
 
 | Componente | Uso |
 |---|---|
@@ -63,7 +40,7 @@ flowchart TD
 | **MQTT (`umqtt.simple`)** | Publicación ligera de eventos en un broker. |
 | **Thonny + USB-UART** | Instalación, desarrollo y pruebas. |
 
-## 🎛️ Control remoto desde Telegram
+## Control remoto desde Telegram
 
 | Comando | Acción |
 |---|---|
@@ -75,7 +52,7 @@ flowchart TD
 
 > `/dormir` realiza una **pausa lógica**, no activa `deep sleep`: la placa continúa encendida para poder recibir `/despertar`.
 
-## 📂 Evolución del proyecto
+## Evolución del proyecto
 
 Las versiones conservan los pasos principales del desarrollo incremental:
 
@@ -91,7 +68,7 @@ Las versiones conservan los pasos principales del desarrollo incremental:
 | [`08_vigilante_mqtt_png.py`](08_vigilante_mqtt_png.py) | Fotografías PNG visibles en Telegram. |
 | **[`09_vigilante_mqtt_png_control_telegram.py`](09_vigilante_mqtt_png_control_telegram.py)** | **Versión integrada: vigilancia, MQTT, PNG y control remoto.** |
 
-## 🚀 Puesta en marcha
+## Puesta en marcha
 
 1. **Preparar el hardware.** Conectar la ESP32-CAM al ordenador mediante un adaptador USB-UART, utilizando niveles lógicos UART de 3,3 V. El puente `GPIO0–GND` se utiliza únicamente para entrar en modo de grabación del firmware.
 2. **Instalar el firmware.** Utilizar una versión de MicroPython con soporte de cámara, como la disponible en [lemariva/micropython-camera-driver](https://github.com/lemariva/micropython-camera-driver). El proyecto se probó con `micropython_v1.21.0_camera_no_ble.bin`.
@@ -99,9 +76,9 @@ Las versiones conservan los pasos principales del desarrollo incremental:
 4. **Configurar servicios.** En una copia local del archivo `09_vigilante_mqtt_png_control_telegram.py`, completar los valores de Wi-Fi, token y chat de Telegram y, si procede, los del broker y los *topics* MQTT.
 5. **Ejecutar.** Transferir el programa a la placa y comprobar la salida de la consola. Para iniciarlo automáticamente al encender la placa, se puede adaptar como `main.py`.
 
-> 🔐 **Nunca publiques tus claves reales.** El código compartido en GitHub debe contener solo valores de ejemplo. Si alguna contraseña o token ya estuvo expuesto, debe renovarse.
+> **Nunca publiques tus claves reales.** El código compartido en GitHub debe contener solo valores de ejemplo. Si alguna contraseña o token ya estuvo expuesto, debe renovarse.
 
-## 📡 Comunicación MQTT
+## Comunicación MQTT
 
 MQTT transporta **metadatos, no fotografías**. El programa publica un evento cuando se confirma un cambio y otro mensaje con el resultado del envío a Telegram.
 
@@ -112,35 +89,12 @@ pruebas/esp32cam/<identificador>/telegram
 
 Estos *topics* son ilustrativos; hay que configurar los mismos valores en el programa y en el cliente suscrito. Para una demostración puede emplearse un broker público, pero **no deben transmitirse datos privados** por un broker de pruebas sin autenticación.
 
-## 📸 Galería de la demostración
 
-Para documentar el montaje y las pruebas, se recomienda añadir a `docs/img/`:
-
-- `montaje.jpg`: fotografía del montaje físico ESP32-CAM + USB-UART.
-- `telegram.png`: captura del aviso con fotografía recibida en Telegram (sin datos privados).
-- `mqttx.png`: captura de MQTTX Web mostrando los mensajes de detección y resultado.
-
-Cuando estén preparadas, se pueden incluir aquí:
-
-<!--
-![Montaje del prototipo](docs/img/montaje.jpg)
-![Alerta recibida en Telegram](docs/img/telegram.png)
-![Eventos recibidos en MQTTX](docs/img/mqttx.png)
--->
-
-## 📄 Memoria técnica
+## Memoria técnica
 
 La memoria del proyecto describe el montaje, la instalación del firmware, la evolución de las pruebas, la arquitectura final y las decisiones de diseño. Cuando esté publicada, enlazarla aquí, por ejemplo como `docs/memoria.pdf`.
 
-## ⚠️ Limitaciones conocidas
-
-- **No es un sistema de reconocimiento de personas:** detecta cambios visuales significativos.
-- Las capturas no son continuas; los movimientos breves entre muestras pueden pasar desapercibidos.
-- Las solicitudes HTTPS a Telegram son **bloqueantes** y pueden retrasar las capturas.
-- El firmware de cámara utilizado puede mostrar avisos de desbordamiento del controlador, como `EV-EOF-OVF`.
-- Un broker MQTT público es apropiado para pruebas, **no para vigilancia privada en producción**.
-
-## 📜 Licencia y atribuciones
+## Licencia y atribuciones
 
 Consultar el archivo [`LICENSE`](LICENSE) para las condiciones del código original de este repositorio, una vez incorporado. El firmware de cámara y las bibliotecas de terceros mantienen sus respectivas licencias. La memoria técnica puede distribuirse bajo condiciones diferentes a las del software.
 
