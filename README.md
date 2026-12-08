@@ -90,14 +90,13 @@ Estos *topics* son ilustrativos; hay que configurar los mismos valores en el pro
 
 
 
-## Memoria técnica
+<a href="./Memoria_IoT_ESP32CAM_MarioSanchez_FranciscoPostigo.pdf">
+  <img src="./docs/img/Portada_memoria.jpg"
+       alt="Portada de la memoria"
+       width="300">
+</a>
 
-La memoria del proyecto describe el montaje, la instalación del firmware, la evolución de las pruebas, la arquitectura final y las decisiones de diseño.
-
-[![Portada de la memoria](docs/imgs/Portada_memoria.jpg)](Memoria_IoT_ESP32CAM_MarioSanchez_FranciscoPostigo.pdf)
-
-**📖 [Consultar memoria completa (PDF)](Memoria_IoT_ESP32CAM_MarioSanchez_FranciscoPostigo.pdf)**
-
+**📖 [Consultar memoria completa (PDF)](./Memoria_IoT_ESP32CAM_MarioSanchez_FranciscoPostigo.pdf)**
 
 
 ## Licencia y atribuciones
