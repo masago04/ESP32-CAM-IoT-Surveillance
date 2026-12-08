@@ -53,7 +53,7 @@
 
 ## Evolución del proyecto
 
-Las versiones conservan los pasos principales del desarrollo incremental:
+Las versiones conservan los pasos principales del desarrollo incremental (se encuentran en la carpeta `codigos_prueba`):
 
 | Archivo | Evolución incorporada |
 |---|---|
@@ -93,7 +93,7 @@ Estos *topics* son ilustrativos; hay que configurar los mismos valores en el pro
 
 La memoria del proyecto describe el montaje, la instalación del firmware, la evolución de las pruebas, la arquitectura final y las decisiones de diseño. 
 
-![Memoria del proyecto](docs/memoria.pdf)
+![Memoria del proyecto](Memoria_IoT_ESP32CAM_MarioSanchez_FranciscoPostigo.pdf)
 
 ## Licencia y atribuciones
 
