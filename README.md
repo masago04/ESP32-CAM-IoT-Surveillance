@@ -93,7 +93,15 @@ Estos *topics* son ilustrativos; hay que configurar los mismos valores en el pro
 
 La memoria del proyecto describe el montaje, la instalación del firmware, la evolución de las pruebas, la arquitectura final y las decisiones de diseño. 
 
-![Memoria del proyecto](Memoria_IoT_ESP32CAM_MarioSanchez_FranciscoPostigo.pdf)
+
+<a href="./Memoria_IoT_ESP32CAM.pdf">
+  <img src="./docs/imgs/Portada_memoria.jpg"
+       alt="Portada de la memoria"
+       width="300">
+</a>
+
+**📖 [Consultar memoria completa (PDF)](./Memoria_IoT_ESP32CAM_MarioSanchez_FranciscoPostigo.pdf)**
+
 
 ## Licencia y atribuciones
 
