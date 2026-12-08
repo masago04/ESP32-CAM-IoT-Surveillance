@@ -89,18 +89,15 @@ pruebas/esp32cam/<identificador>/telegram
 Estos *topics* son ilustrativos; hay que configurar los mismos valores en el programa y en el cliente suscrito. Para una demostración puede emplearse un broker público, pero **no deben transmitirse datos privados** por un broker de pruebas sin autenticación.
 
 
+
 ## Memoria técnica
 
-La memoria del proyecto describe el montaje, la instalación del firmware, la evolución de las pruebas, la arquitectura final y las decisiones de diseño. 
+La memoria del proyecto describe el montaje, la instalación del firmware, la evolución de las pruebas, la arquitectura final y las decisiones de diseño.
 
+[![Portada de la memoria](docs/imgs/Portada_memoria.jpg)](Memoria_IoT_ESP32CAM_MarioSanchez_FranciscoPostigo.pdf)
 
-<a href="./Memoria_IoT_ESP32CAM_MarioSanchez_FranciscoPostigo.pdf">
-  <img src="./docs/imgs/Portada_memoria.jpg"
-       alt="Portada de la memoria"
-       width="300">
-</a>
+**📖 [Consultar memoria completa (PDF)](Memoria_IoT_ESP32CAM_MarioSanchez_FranciscoPostigo.pdf)**
 
-**📖 [Consultar memoria completa (PDF)](./Memoria_IoT_ESP32CAM_MarioSanchez_FranciscoPostigo.pdf)**
 
 
 ## Licencia y atribuciones
