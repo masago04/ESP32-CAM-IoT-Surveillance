@@ -1,4 +1,4 @@
-# 📷 ESP32-CAM · Sistema de vigilancia IoT
+# 📷 ESP32-CAM - Sistema de vigilancia IoT
 
 **Monitorización de cambios en imágenes con MicroPython, alertas fotográficas por Telegram, notificaciones MQTT y control remoto.**
 
