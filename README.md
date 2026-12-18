@@ -7,8 +7,43 @@
 ![Protocolos](https://img.shields.io/badge/Protocolos-Wi--Fi%20%7C%20HTTPS%20%7C%20MQTT-138A76?style=for-the-badge)
 ![Estado](https://img.shields.io/badge/Estado-Prototipo%20acad%C3%A9mico-E8A33F?style=for-the-badge)
 
-> Un pequeño dispositivo capaz de observar una escena, identificar cambios relevantes y comunicar lo ocurrido sin necesidad de transmitir vídeo de forma continua.
+---
 
+<h2 align="center">👨‍💻 Autores</h2>
+
+<p align="center">
+  <strong>Mario Sánchez Gómez</strong>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <strong>Francisco Javier Postigo Capellán</strong>
+</p>
+
+<p align="center">
+  🎓 <strong>Universidad de Córdoba</strong><br>
+  Máster en Inteligencia Computacional e Internet de las Cosas<br>
+  Asignatura de Internet de las Cosas (IoT)<br>
+  Curso académico 2026/2027
+</p>
+
+---
+
+## 📖 Introducción
+
+Este proyecto tiene como objetivo el diseño, desarrollo e implementación de un **sistema de vigilancia inteligente de bajo coste basado en Internet de las Cosas (IoT)**, utilizando una placa ESP32-CAM y el lenguaje de programación MicroPython.
+
+El sistema es capaz de monitorizar un entorno de forma autónoma mediante la captura periódica de imágenes y su procesamiento local, identificando cambios significativos en la escena mediante técnicas de comparación de píxeles. Cuando se confirma una detección, el dispositivo envía automáticamente una alerta fotográfica a través de un bot de **Telegram** y publica información relativa al evento mediante el protocolo **MQTT**.
+
+Además, se incorpora un mecanismo de comunicación bidireccional que permite al usuario controlar y configurar el dispositivo de forma remota desde Telegram, pudiendo modificar la frecuencia de muestreo, suspender y reanudar la vigilancia o consultar el estado del sistema.
+
+El desarrollo se ha realizado de manera incremental, desde las primeras pruebas de adquisición y comparación de imágenes hasta la integración de todos los servicios de comunicación y control remoto. Durante este proceso, se han abordado diferentes desafíos relacionados con las limitaciones de memoria, la capacidad de procesamiento, el almacenamiento y la estabilidad de las comunicaciones del dispositivo.
+
+Finalmente, el sistema se ha sometido a diferentes pruebas experimentales en un entorno real, evaluando su funcionamiento y la influencia de los parámetros de detección.
+
+> 💡 **La finalidad del proyecto es demostrar cómo un dispositivo de recursos
+> limitados puede integrar procesamiento de imágenes, comunicaciones IoT y
+> control remoto en una solución de vigilancia autónoma, sin necesidad de
+> transmitir vídeo de forma continua.**
+
+![Montaje del sistema](docs/img/ESP32-CAM_3.jpeg)
 ![Montaje del sistema](docs/img/ESP32-CAM_3.jpeg)
 
 ## Funcionalidades
