@@ -9,7 +9,7 @@
 
 ---
 
-<h2 align="center">👨‍💻 Autores</h2>
+<h2 align="center">Autores</h2>
 
 <p align="center">
   <strong>Mario Sánchez Gómez</strong>
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  🎓 <strong>Universidad de Córdoba</strong><br>
+  <strong>Universidad de Córdoba</strong><br>
   Máster en Inteligencia Computacional e Internet de las Cosas<br>
   Asignatura de Internet de las Cosas (IoT)<br>
   Curso académico 2026/2027
@@ -26,7 +26,7 @@
 
 ---
 
-## 📖 Introducción
+## Introducción
 
 Este proyecto tiene como objetivo el diseño, desarrollo e implementación de un **sistema de vigilancia inteligente de bajo coste basado en Internet de las Cosas (IoT)**, utilizando una placa ESP32-CAM y el lenguaje de programación MicroPython.
 
@@ -38,7 +38,7 @@ El desarrollo se ha realizado de manera incremental, desde las primeras pruebas 
 
 Finalmente, el sistema se ha sometido a diferentes pruebas experimentales en un entorno real, evaluando su funcionamiento y la influencia de los parámetros de detección.
 
-> 💡 **La finalidad del proyecto es demostrar cómo un dispositivo de recursos
+> **La finalidad del proyecto es demostrar cómo un dispositivo de recursos
 > limitados puede integrar procesamiento de imágenes, comunicaciones IoT y
 > control remoto en una solución de vigilancia autónoma, sin necesidad de
 > transmitir vídeo de forma continua.**
