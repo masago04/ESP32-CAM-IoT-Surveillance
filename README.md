@@ -13,7 +13,7 @@
 
 <p align="center">
   <strong>Mario Sánchez Gómez</strong>
-  &nbsp;&nbsp;•&nbsp;&nbsp;
+  &nbsp;&nbsp;-&nbsp;&nbsp;
   <strong>Francisco Javier Postigo Capellán</strong>
 </p>
 
